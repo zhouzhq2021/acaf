@@ -1,0 +1,17 @@
+.venv/
+.venv-*/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.DS_Store
+*.tmp
+*.log
+/results/
+/checkpoints/
+/backbones/*/
+/data/**/*.extxyz
+/data/**/*.npz
+/data/*.tar*
+build/
+dist/

@@ -1,0 +1,35 @@
+[project]
+name = "acaf-afss"
+version = "1.1.0"
+description = "Anchor-Constrained Adaptive Fine-Tuning (ACAF) for universal machine-learning interatomic potentials"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+dependencies = ["numpy", "scipy", "ase"]
+
+# Each backbone family typically uses its own virtual environment; see docs/BACKBONES_AND_ENVS.md.
+[project.optional-dependencies]
+ml = ["torch>=2.0", "mace-torch>=0.3.16", "e3nn>=0.4"]
+mace = ["torch>=2.0", "mace-torch>=0.3.16", "e3nn>=0.4"]
+sevenn = ["torch>=2.0", "sevenn>=0.13", "torch_geometric>=2.8", "e3nn>=0.6"]
+mattersim = ["torch>=2.0", "mattersim>=1.2", "torch_geometric>=2.8"]
+orb = ["torch>=2.0", "orb-models>=0.5"]
+nequip = ["torch>=2.0", "nequip>=0.16", "e3nn>=0.5"]
+matgl = ["torch>=2.0", "matgl>=4.1", "e3nn>=0.6"]
+dpa = ["torch>=2.0", "deepmd-kit>=3.2"]
+dev = ["pytest>=8"]
+test = ["pytest>=8", "torch>=2.0", "scipy>=1.15"]
+
+[project.urls]
+Homepage = "https://github.com/zhouzhq2021/acaf-afss"
+Repository = "https://github.com/zhouzhq2021/acaf-afss"
+
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
