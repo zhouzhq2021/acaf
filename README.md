@@ -8,7 +8,7 @@
 
 `acaf` is a first-order, label-free functional-space constraint library for few-shot and sequential fine-tuning of energy-conserving machine-learning interatomic potentials (MLIPs). It suppresses prediction drift on unlabeled bulk reference structures (*anchors*) **without** mixed coordinate–parameter second derivatives on anchor forces.
 
-- **`ACAF-OL`** (*open-loop*): builds a block-normalized energy/force sensitivity sketch $`Q = [Q_E; Q_F] \in \mathbb{R}^{k \times d}`$ using reuse-baseline one-sided finite differences ($`h = 10^{-3}`$ Å) and applies a compact FP64 Woodbury proximal update **after** AdamW coordinate-wise rescaling.
+- **`ACAF-OL`** (*open-loop*): builds a block-normalized energy/force sensitivity sketch $`Q = [Q_E; Q_F] \in \mathbb{R}^{k \times d}`$ using baseline-reusing one-sided finite differences ($`h = 10^{-3}`$ Å) and applies a compact FP64 Woodbury proximal update **after** AdamW coordinate-wise rescaling.
 - **`ACAF-CL`** (*closed-loop*): tracks cumulative normalized probe residuals with a zero-cost linear predictor between steps and periodically resets them against exact first-order anchor evaluations (every $`P_{\mathrm{res}}`$ steps).
 - **`ACAF-RD`** (*residual-directed refreshing*): periodically realigns energy and force probes to live anchor drift residuals alongside fresh orthogonal random probes, reducing unobserved drift over long-horizon and multi-crystal sequential fits.
 
@@ -75,8 +75,8 @@ Between periodic exact anchor evaluations, the tracked residual propagates linea
 We recommend [`uv`](https://docs.astral.sh/uv/) for environment management:
 
 ```bash
-git clone https://github.com/zhouzhq2021/acaf-afss.git
-cd acaf-afss
+git clone https://github.com/zhouzhq2021/acaf.git
+cd acaf
 uv venv .venv
 uv pip install --python .venv/bin/python -e ".[ml,test]"
 ```
@@ -99,7 +99,7 @@ from acaf.adapters import flatten_params
 from acaf.afss import AFSSConfig, AFSSProbes, compute_afss_jacobian
 from acaf.optimizer import ACAFConfig, ACAFOptimizer
 
-# 1. Build unlabeled anchor probes (reuse-baseline FD, F-StructBlock layout)
+# 1. Build unlabeled anchor probes (baseline-reusing FD, F-StructBlock layout)
 afss_cfg = AFSSConfig(strategy="f_structblock", k_energy=8, k_force=128, fd_step=1e-3, n_blocks=8)
 probes = AFSSProbes.from_mace_frames(anchor_frames, evaluator, config=afss_cfg)
 
